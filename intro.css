@@ -1,0 +1,206 @@
+/* =====================================================
+   SUBHAM PRADHAN — CINEMATIC SP MONOGRAM INTRO
+   Ultra-fast, obsidian charcoal + emerald mint + warm amber gold
+   ===================================================== */
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  background: #040706;
+  z-index: 10000;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  color: #f5f7f4;
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.intro-overlay.is-done {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.intro-bg-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(600px circle at 35% 42%, rgba(16, 185, 129, 0.16), transparent 65%),
+    radial-gradient(540px circle at 68% 60%, rgba(16, 185, 129, 0.13), transparent 65%),
+    #040706;
+}
+
+.intro-grid-subtle {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(circle at center, #000 18%, transparent 72%);
+  mask-image: radial-gradient(circle at center, #000 18%, transparent 72%);
+  pointer-events: none;
+}
+
+.intro-content-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.intro-monogram-ring {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: scale(0.84);
+  animation: introPopIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+}
+
+.intro-monogram-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 1.5px;
+  background: conic-gradient(from 0deg, #10b981, #10b981, rgba(255, 255, 255, 0.12) 60%, #10b981);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: introRingSpin 2.6s linear infinite;
+}
+
+.intro-monogram-ring::after {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.28), rgba(16, 185, 129, 0.14) 45%, transparent 70%);
+  filter: blur(18px);
+  z-index: -1;
+}
+
+.intro-monogram-core {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11, 18, 15, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  background-image: linear-gradient(135deg, #ffffff 0%, #6ee7b7 52%, #34d399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.intro-brand-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #f5f7f4;
+  margin-bottom: 8px;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  animation: introSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards;
+}
+
+.intro-brand-role {
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #92a39b;
+  margin-bottom: 30px;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  animation: introSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+}
+
+.intro-progress-track {
+  width: 200px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  opacity: 0;
+  animation: introFade 0.4s ease 0.35s forwards;
+}
+
+.intro-progress-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #10b981, #10b981);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+  animation: introProgress 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+@keyframes introPopIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes introSlideUp {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes introFade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes introRingSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes introProgress {
+  0% { transform: scaleX(0); }
+  55% { transform: scaleX(0.72); }
+  100% { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-monogram-ring::before,
+  .intro-progress-bar {
+    animation: none !important;
+  }
+  .intro-monogram-ring,
+  .intro-brand-name,
+  .intro-brand-role,
+  .intro-progress-track {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
